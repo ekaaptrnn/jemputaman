@@ -10,4 +10,7 @@
     ];
     [$teks, $kelas] = $peta[$status] ?? [$status, 'bg-slate-100 text-slate-700'];
 @endphp
-<span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold {{ $kelas }}">{{ $teks }}</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold {{ $kelas }}">
+    @if($status === 'dalam_perjalanan')<span class="live-dot"></span>@else<span class="w-1.5 h-1.5 rounded-full bg-current opacity-60"></span>@endif
+    {{ $teks }}
+</span>
