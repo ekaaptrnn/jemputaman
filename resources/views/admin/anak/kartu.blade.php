@@ -4,90 +4,81 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kartu Penjemputan — {{ $anak->nama }} ({{ $anak->kode_qr }})</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="{{ asset('js/tailwind-theme.js') }}"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ asset('css/jemputaman.css') }}">
     <style>
+        .id-card { animation: rise .7s var(--ease) both; transition: transform .4s var(--ease), box-shadow .4s; }
+        .id-card:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 0 40px 60px -30px rgba(10,31,56, .6); }
+        .id-head {
+            background:
+                radial-gradient(240px 140px at 100% 0%, rgba(211,149,94, .45), transparent 70%),
+                linear-gradient(130deg, #1C4774, #102E50);
+        }
+        .id-stripe { height: 8px; background: repeating-linear-gradient(135deg, #D3955E 0 14px, #102E50 14px 28px); }
         @media print {
-            .no-print { display: none !important; }
-            body { background: white !important; margin: 0; padding: 20px; }
-            .card-container { box-shadow: none !important; border: 1px solid #cbd5e1 !important; page-break-inside: avoid; }
+            body { background: #fff !important; padding: 0 !important; }
+            .id-card { box-shadow: none !important; border: 1px solid #C4C0A8 !important; page-break-inside: avoid; transform: none !important; animation: none !important; }
+            .id-head, .id-stripe { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         }
     </style>
 </head>
-<body class="bg-slate-100 min-h-screen py-10 px-4 flex flex-col items-center justify-center font-sans">
+<body class="min-h-screen py-10 px-4 flex flex-col items-center justify-center antialiased">
 
-    <!-- Action Bar (Hidden on print) -->
     <div class="w-full max-w-sm mb-6 flex justify-between items-center no-print">
-        <a href="{{ route('admin.anak.index') }}" class="inline-flex items-center space-x-1.5 text-sm text-slate-600 hover:text-slate-900 transition font-medium">
-            <i class="fa-solid fa-arrow-left text-xs"></i>
-            <span>Kembali</span>
+        <a href="{{ route('admin.anak.index') }}" class="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 transition font-semibold">
+            <i class="fa-solid fa-arrow-left text-xs"></i><span>Kembali</span>
         </a>
-        <button onclick="window.print()" class="inline-flex items-center space-x-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-semibold shadow-sm transition">
-            <i class="fa-solid fa-print"></i>
-            <span>Cetak Kartu</span>
+        <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 text-white rounded-xl text-sm font-bold shadow-lg shadow-brand-700/25 transition hover:-translate-y-0.5 active:scale-95" style="background-image: linear-gradient(135deg, #4F86BE, #1C4774)">
+            <i class="fa-solid fa-print"></i><span>Cetak Kartu</span>
         </button>
     </div>
 
-    <!-- Printable Lanyard / ID Card -->
-    <div class="card-container bg-white w-full max-w-sm rounded-3xl shadow-xl border border-slate-200 overflow-hidden relative">
-        <!-- Card Lanyard Hole Visual Indicator -->
-        <div class="w-full py-2.5 flex justify-center bg-slate-50 border-b border-slate-100">
-            <div class="w-12 h-2.5 bg-slate-300 rounded-full"></div>
+    <div class="id-card bg-white w-full max-w-sm rounded-[28px] shadow-2xl border border-slate-200 overflow-hidden">
+        <div class="w-full pt-3 pb-2 flex justify-center bg-slate-50">
+            <div class="w-14 h-3 bg-slate-300/80 rounded-full shadow-inner"></div>
         </div>
 
-        <!-- Header Sekolah -->
-        <div class="bg-gradient-to-r from-blue-700 to-indigo-800 p-5 text-white text-center relative">
-            <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-lg">
+        <div class="id-head p-6 text-white text-center">
+            <div class="w-11 h-11 mx-auto mb-2 rounded-2xl bg-gradient-to-br from-sun-400 to-sun-500 text-pine-900 flex items-center justify-center text-lg">
                 <i class="fa-solid fa-van-shuttle"></i>
             </div>
-            <h2 class="text-xs font-semibold tracking-wider uppercase text-blue-200">Kartu Resmi Antar-Jemput</h2>
-            <h1 class="text-lg font-bold tracking-tight">{{ $anak->sekolah->nama ?? 'SD JEMPUTAMAN SURAKARTA' }}</h1>
-            <p class="text-[10px] text-blue-200 mt-0.5">{{ $anak->sekolah->alamat ?? 'Kota Surakarta' }}</p>
+            <h2 class="text-[11px] font-bold tracking-[.2em] uppercase text-sun-300">Kartu Resmi Antar-Jemput</h2>
+            <h1 class="font-display text-xl font-bold mt-1">{{ $anak->sekolah->nama ?? 'SD JEMPUTAMAN SURAKARTA' }}</h1>
+            <p class="text-[11px] text-white/60 mt-0.5">{{ $anak->sekolah->alamat ?? 'Kota Surakarta' }}</p>
         </div>
+        <div class="id-stripe"></div>
 
-        <!-- Card Body -->
         <div class="p-6 text-center space-y-4">
-            <!-- Student Avatar -->
-            <div class="w-20 h-20 mx-auto rounded-full bg-slate-100 border-4 border-blue-500/20 flex items-center justify-center text-slate-400 text-3xl shadow-inner">
+            <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-brand-50 to-brand-100 border-4 border-white ring-2 ring-sun-400 flex items-center justify-center text-brand-700 text-3xl shadow-md">
                 <i class="fa-solid fa-user-graduate"></i>
             </div>
 
-            <!-- Student Name & Class -->
             <div>
-                <h3 class="text-xl font-extrabold text-slate-900 leading-tight">{{ $anak->nama }}</h3>
-                <span class="inline-block mt-1 px-3 py-0.5 bg-blue-50 text-blue-700 text-xs font-bold rounded-full">
-                    Kelas {{ $anak->kelas }}
-                </span>
+                <h3 class="font-display text-2xl font-bold text-slate-900 leading-tight">{{ $anak->nama }}</h3>
+                <span class="inline-block mt-1.5 px-3.5 py-1 bg-brand-50 text-brand-700 text-xs font-extrabold rounded-full border border-brand-100">Kelas {{ $anak->kelas }}</span>
             </div>
 
-            <!-- QR Code Section -->
-            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 inline-block shadow-sm">
-                <!-- QR Code via Google Charts or QRServer open API with fast CDN -->
-                <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data={{ urlencode($anak->kode_qr) }}&format=svg" 
-                    alt="Kode QR Siswa {{ $anak->kode_qr }}" 
-                    class="w-40 h-40 mx-auto rounded-lg">
-                <div class="mt-2 font-mono text-xs font-bold text-slate-700 tracking-wider">
-                    {{ $anak->kode_qr }}
-                </div>
+            <div class="bg-white p-4 rounded-3xl border-2 border-dashed border-slate-300 inline-block">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data={{ urlencode($anak->kode_qr) }}&format=svg"
+                    alt="Kode QR Siswa {{ $anak->kode_qr }}" class="w-40 h-40 mx-auto rounded-lg">
+                <div class="mt-2 font-mono text-xs font-bold text-slate-700 tracking-widest">{{ $anak->kode_qr }}</div>
             </div>
 
-            <!-- Wali Murid Details -->
-            <div class="pt-3 border-t border-slate-100 text-left text-xs space-y-1 bg-slate-50/50 p-3 rounded-xl">
-                <div class="flex justify-between">
-                    <span class="text-slate-500">Wali Murid:</span>
-                    <span class="font-semibold text-slate-800">{{ $anak->orangTua->name ?? '-' }}</span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="text-slate-500">Kontak Darurat:</span>
-                    <span class="font-semibold text-slate-800">{{ $anak->orangTua->no_hp ?? '-' }}</span>
-                </div>
+            <div class="text-left text-xs space-y-1.5 bg-slate-50 border border-slate-200 p-3.5 rounded-2xl">
+                <div class="flex justify-between gap-3"><span class="text-slate-500">Wali Murid:</span><span class="font-bold text-slate-800 text-right">{{ $anak->orangTua->name ?? '-' }}</span></div>
+                <div class="flex justify-between gap-3"><span class="text-slate-500">Kontak Darurat:</span><span class="font-bold text-slate-800 text-right">{{ $anak->orangTua->no_hp ?? '-' }}</span></div>
             </div>
 
-            <p class="text-[10px] text-slate-400 italic">
+            <p class="text-[10px] text-slate-400 italic leading-relaxed">
                 *Wajib dikalungkan / dibawa saat jam kepulangan sekolah untuk dipindai oleh driver armada.
             </p>
         </div>
+        <div class="id-stripe"></div>
     </div>
-
 </body>
 </html>
