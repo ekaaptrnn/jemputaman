@@ -5,9 +5,14 @@ namespace App\Http\Controllers;
 use App\Models\Anak;
 use App\Models\Sekolah;
 use App\Models\User;
+use BaconQrCode\Renderer\Image\SvgImageBackEnd;
+use BaconQrCode\Renderer\ImageRenderer;
+use BaconQrCode\Renderer\RendererStyle\RendererStyle;
+use BaconQrCode\Writer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class AnakController extends Controller
@@ -20,7 +25,7 @@ class AnakController extends Controller
         $query = Anak::with(['orangTua', 'sekolah'])->latest();
 
         if ($request->filled('search')) {
-            $search = $request->input('search');
+            $search = addcslashes((string) $request->input('search'), '\\%_');
             $query->where(function ($q) use ($search) {
                 $q->where('nama', 'like', "%{$search}%")
                   ->orWhere('kelas', 'like', "%{$search}%")
@@ -50,15 +55,7 @@ class AnakController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'nama' => ['required', 'string', 'max:255'],
-            'kelas' => ['required', 'string', 'max:50'],
-            'orang_tua_id' => ['required', 'exists:users,id'],
-            'sekolah_id' => ['required', 'exists:sekolah,id'],
-            'kode_qr' => ['required', 'string', 'max:100', 'unique:anak,kode_qr'],
-        ], [
-            'kode_qr.unique' => 'Kode QR ini sudah digunakan oleh siswa lain.',
-        ]);
+        $validated = $request->validate($this->aturanValidasi());
 
         Anak::create($validated);
 
@@ -81,13 +78,7 @@ class AnakController extends Controller
      */
     public function update(Request $request, Anak $anak): RedirectResponse
     {
-        $validated = $request->validate([
-            'nama' => ['required', 'string', 'max:255'],
-            'kelas' => ['required', 'string', 'max:50'],
-            'orang_tua_id' => ['required', 'exists:users,id'],
-            'sekolah_id' => ['required', 'exists:sekolah,id'],
-            'kode_qr' => ['required', 'string', 'max:100', 'unique:anak,kode_qr,' . $anak->id],
-        ]);
+        $validated = $request->validate($this->aturanValidasi($anak));
 
         $anak->update($validated);
 
@@ -99,6 +90,12 @@ class AnakController extends Controller
      */
     public function destroy(Anak $anak): RedirectResponse
     {
+        if ($anak->jadwal()->exists() || $anak->penjemputan()->exists()) {
+            return redirect()
+                ->route('admin.anak.index')
+                ->with('error', 'Siswa tidak dapat dihapus karena masih memiliki jadwal atau riwayat penjemputan.');
+        }
+
         $anak->delete();
 
         return redirect()->route('admin.anak.index')->with('success', 'Data siswa berhasil dihapus.');
@@ -111,6 +108,28 @@ class AnakController extends Controller
     {
         $anak->load(['orangTua', 'sekolah']);
 
-        return view('admin.anak.kartu', compact('anak'));
+        $renderer = new ImageRenderer(
+            new RendererStyle(180, 1),
+            new SvgImageBackEnd(),
+        );
+        $qrSvg = (new Writer($renderer))->writeString($anak->kode_qr);
+
+        return view('admin.anak.kartu', compact('anak', 'qrSvg'));
+    }
+
+    /**
+     * Aturan validasi bersama untuk store & update siswa.
+     *
+     * @return array<string, mixed>
+     */
+    private function aturanValidasi(?Anak $anak = null): array
+    {
+        return [
+            'nama' => ['required', 'string', 'max:255'],
+            'kelas' => ['required', 'string', 'max:50'],
+            'orang_tua_id' => ['required', Rule::exists('users', 'id')->where('role', 'orang_tua')],
+            'sekolah_id' => ['required', 'exists:sekolah,id'],
+            'kode_qr' => ['required', 'string', 'max:100', Rule::unique('anak', 'kode_qr')->ignore($anak?->id)],
+        ];
     }
 }

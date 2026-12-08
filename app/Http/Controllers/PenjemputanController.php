@@ -46,7 +46,7 @@ class PenjemputanController extends Controller
             ->whereDate('tanggal', today())
             ->with(['anak', 'jadwal'])
             ->get()
-            ->sortBy(fn (Penjemputan $p) => $p->jadwal->jam_jemput)
+            ->sortBy(fn (Penjemputan $p) => $p->jadwal?->jam_jemput ?? '')
             ->values();
 
         return view('driver.index', compact('tugas'));

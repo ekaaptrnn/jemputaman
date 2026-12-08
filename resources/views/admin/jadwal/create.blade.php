@@ -88,6 +88,7 @@
 
             <!-- Status Aktif -->
             <div class="flex items-center space-x-2 pt-2">
+                <input type="hidden" name="aktif" value="0">
                 <input type="checkbox" name="aktif" id="aktif" value="1" {{ old('aktif', '1') == '1' ? 'checked' : '' }}
                     class="w-4 h-4 text-purple-600 rounded focus:ring-purple-500">
                 <label for="aktif" class="text-sm font-semibold text-slate-700">Jadwal penjemputan rutin aktif</label>

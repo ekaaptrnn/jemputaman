@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Pengemudi;
+use App\Models\RiwayatStatus;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -107,7 +108,7 @@ class PengemudiController extends Controller
             $pengemudi->update([
                 'no_kendaraan' => strtoupper($request->no_kendaraan),
                 'jenis_kendaraan' => $request->jenis_kendaraan,
-                'aktif' => $request->boolean('aktif', true),
+                'aktif' => $request->boolean('aktif'),
             ]);
         });
 
@@ -119,8 +120,19 @@ class PengemudiController extends Controller
      */
     public function destroy(Pengemudi $pengemudi): RedirectResponse
     {
-        DB::transaction(function () use ($pengemudi) {
-            $user = $pengemudi->user;
+        $user = $pengemudi->user;
+
+        $masihDipakai = $pengemudi->jadwal()->exists()
+            || $pengemudi->penjemputan()->exists()
+            || ($user && RiwayatStatus::where('diubah_oleh', $user->id)->exists());
+
+        if ($masihDipakai) {
+            return redirect()
+                ->route('admin.pengemudi.index')
+                ->with('error', 'Driver tidak dapat dihapus karena masih memiliki jadwal atau riwayat penjemputan. Nonaktifkan status armada saja.');
+        }
+
+        DB::transaction(function () use ($pengemudi, $user) {
             $pengemudi->delete();
             if ($user) {
                 $user->delete();

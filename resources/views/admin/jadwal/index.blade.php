@@ -4,10 +4,19 @@
             <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Pola Jadwal Penjemputan Rutin</h1>
             <p class="text-sm text-slate-500">Atur penugasan armada driver dan rute penjemputan per anak.</p>
         </div>
-        <a href="{{ route('admin.jadwal.create') }}" class="inline-flex items-center space-x-2 px-4 py-2.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-sm font-semibold transition shadow-sm shadow-purple-500/20">
-            <i class="fa-solid fa-calendar-plus text-xs"></i>
-            <span>Tambah Jadwal Rutin</span>
-        </a>
+        <div class="flex flex-wrap items-center gap-2">
+            <form action="{{ route('admin.penjemputan.generate') }}" method="POST">
+                @csrf
+                <button type="submit" class="inline-flex items-center space-x-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-semibold transition shadow-sm">
+                    <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+                    <span>Generate Jemputan Hari Ini</span>
+                </button>
+            </form>
+            <a href="{{ route('admin.jadwal.create') }}" class="inline-flex items-center space-x-2 px-4 py-2.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-sm font-semibold transition shadow-sm shadow-purple-500/20">
+                <i class="fa-solid fa-calendar-plus text-xs"></i>
+                <span>Tambah Jadwal Rutin</span>
+            </a>
+        </div>
     </div>
 
     <!-- Schedules Table -->

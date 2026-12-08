@@ -63,7 +63,8 @@
                 <!-- Jam Jemput -->
                 <div>
                     <label for="jam_jemput" class="block text-sm font-semibold text-slate-700 mb-1.5">Jam Jemput Sekolah <span class="text-rose-500">*</span></label>
-                    <input type="text" name="jam_jemput" id="jam_jemput" value="{{ old('jam_jemput', $jadwal->jam_jemput) }}" required
+                    <input type="text" name="jam_jemput" id="jam_jemput" value="{{ old('jam_jemput', \Illuminate\Support\Str::of($jadwal->jam_jemput)->substr(0, 5)) }}" required
+                        placeholder="Contoh: 13:00"
                         class="w-full px-4 py-2.5 text-sm font-mono bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition @error('jam_jemput') border-rose-500 @enderror">
                 </div>
             </div>
@@ -84,7 +85,8 @@
 
             <!-- Status Aktif -->
             <div class="flex items-center space-x-2 pt-2">
-                <input type="checkbox" name="aktif" id="aktif" value="1" {{ old('aktif', $jadwal->aktif) ? 'checked' : '' }}
+                <input type="hidden" name="aktif" value="0">
+                <input type="checkbox" name="aktif" id="aktif" value="1" {{ (bool) old('aktif', $jadwal->aktif) ? 'checked' : '' }}
                     class="w-4 h-4 text-purple-600 rounded focus:ring-purple-500">
                 <label for="aktif" class="text-sm font-semibold text-slate-700">Jadwal penjemputan rutin aktif</label>
             </div>

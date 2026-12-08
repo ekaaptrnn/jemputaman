@@ -62,8 +62,13 @@
             let pertama = true;
             let timer = null;
 
-            function setInfo(html, ikonKelas) {
-                info.innerHTML = '<i class="fa-solid ' + ikonKelas + ' text-slate-400"></i><span>' + html + '</span>';
+            function setInfo(teks, ikonKelas) {
+                info.replaceChildren();
+                const ikonEl = document.createElement('i');
+                ikonEl.className = 'fa-solid ' + ikonKelas + ' text-slate-400';
+                const teksEl = document.createElement('span');
+                teksEl.textContent = teks;
+                info.append(ikonEl, teksEl);
             }
 
             // Animasi geser marker dari posisi lama ke posisi baru (~1 detik) supaya terlihat bergerak mulus.
@@ -114,7 +119,10 @@
                         setInfo('Belum ada data lokasi untuk perjalanan ini.', 'fa-circle-info');
                     }
 
-                    badge.innerHTML = '<span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">' + data.status_label + '</span>';
+                    const badgeSpan = document.createElement('span');
+                    badgeSpan.className = 'inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700';
+                    badgeSpan.textContent = data.status_label;
+                    badge.replaceChildren(badgeSpan);
 
                     // Armada sudah sampai / perjalanan ditutup: hentikan polling.
                     // Jika perjalanan belum dimulai, polling tetap jalan supaya peta hidup begitu driver berangkat.

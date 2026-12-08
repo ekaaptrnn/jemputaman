@@ -35,6 +35,8 @@ class MasterDataTest extends TestCase
         $kartuResponse = $this->actingAs($admin)->get(route('admin.anak.kartu', $anak));
         $kartuResponse->assertStatus(200);
         $kartuResponse->assertSee($anak->kode_qr);
+        $kartuResponse->assertSee('data:image/svg+xml;base64,', false);
+        $kartuResponse->assertDontSee('api.qrserver.com');
     }
 
     /**
@@ -173,5 +175,95 @@ class MasterDataTest extends TestCase
         $this->actingAs($ortu)->get(route('admin.anak.create'))->assertStatus(403);
         $this->actingAs($ortu)->get(route('admin.pengemudi.index'))->assertStatus(403);
         $this->actingAs($driver)->get(route('admin.jadwal.create'))->assertStatus(403);
+    }
+
+    /**
+     * Admin dapat menonaktifkan status pengemudi dan jadwal saat edit (aktif = 0).
+     */
+    public function test_admin_dapat_menonaktifkan_pengemudi_dan_jadwal_saat_edit(): void
+    {
+        $admin = User::where('email', 'admin@jemputaman.test')->first();
+        $pengemudi = Pengemudi::first();
+        $jadwal = Jadwal::first();
+
+        $this->actingAs($admin)->put(route('admin.pengemudi.update', $pengemudi), [
+            'name' => $pengemudi->user->name,
+            'email' => $pengemudi->user->email,
+            'no_hp' => $pengemudi->user->no_hp,
+            'no_kendaraan' => $pengemudi->no_kendaraan,
+            'jenis_kendaraan' => $pengemudi->jenis_kendaraan,
+            'aktif' => '0',
+        ])->assertRedirect(route('admin.pengemudi.index'));
+
+        $this->assertFalse($pengemudi->fresh()->aktif);
+
+        $this->actingAs($admin)->put(route('admin.jadwal.update', $jadwal), [
+            'anak_id' => $jadwal->anak_id,
+            'pengemudi_id' => $jadwal->pengemudi_id,
+            'sekolah_id' => $jadwal->sekolah_id,
+            'hari' => $jadwal->hari,
+            'jam_jemput' => '13:30',
+            'titik_jemput' => $jadwal->titik_jemput,
+            'titik_tujuan' => $jadwal->titik_tujuan,
+            'aktif' => '0',
+        ])->assertRedirect(route('admin.jadwal.index'));
+
+        $this->assertFalse($jadwal->fresh()->aktif);
+    }
+
+    /**
+     * Siswa, pengemudi, atau jadwal yang masih memiliki relasi ditolak hapus dengan pesan aman (bukan 500).
+     */
+    public function test_data_master_yang_masih_dipakai_ditolak_hapus_dengan_pesan_error(): void
+    {
+        $admin = User::where('email', 'admin@jemputaman.test')->first();
+        $anak = Anak::first();
+        $pengemudi = Pengemudi::first();
+        $jadwal = Jadwal::first();
+
+        $this->actingAs($admin)->delete(route('admin.anak.destroy', $anak))
+            ->assertRedirect(route('admin.anak.index'))
+            ->assertSessionHas('error');
+        $this->assertDatabaseHas('anak', ['id' => $anak->id]);
+
+        $this->actingAs($admin)->delete(route('admin.pengemudi.destroy', $pengemudi))
+            ->assertRedirect(route('admin.pengemudi.index'))
+            ->assertSessionHas('error');
+        $this->assertDatabaseHas('pengemudi', ['id' => $pengemudi->id]);
+
+        $this->actingAs($admin)->delete(route('admin.jadwal.destroy', $jadwal))
+            ->assertRedirect(route('admin.jadwal.index'))
+            ->assertSessionHas('error');
+        $this->assertDatabaseHas('jadwal', ['id' => $jadwal->id]);
+    }
+
+    /**
+     * Validasi menolak orang_tua_id yang bukan berperan orang_tua dan jam_jemput yang tidak valid.
+     */
+    public function test_validasi_menolak_role_orang_tua_salah_dan_format_jam_invalid(): void
+    {
+        $admin = User::where('email', 'admin@jemputaman.test')->first();
+        $sekolah = Sekolah::first();
+        $anak = Anak::first();
+        $pengemudi = Pengemudi::first();
+
+        $this->actingAs($admin)->post(route('admin.anak.store'), [
+            'nama' => 'Siswa Uji',
+            'kelas' => '3B',
+            'orang_tua_id' => $admin->id,
+            'sekolah_id' => $sekolah->id,
+            'kode_qr' => 'QR-INVALID-ORTU',
+        ])->assertSessionHasErrors('orang_tua_id');
+
+        $this->actingAs($admin)->post(route('admin.jadwal.store'), [
+            'anak_id' => $anak->id,
+            'pengemudi_id' => $pengemudi->id,
+            'sekolah_id' => $sekolah->id,
+            'hari' => 'Senin - Jumat',
+            'jam_jemput' => 'siang',
+            'titik_jemput' => 'Gerbang Utama',
+            'titik_tujuan' => 'Jl. Mawar No. 1',
+            'aktif' => '1',
+        ])->assertSessionHasErrors('jam_jemput');
     }
 }

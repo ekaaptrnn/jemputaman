@@ -81,4 +81,33 @@ class AuthTest extends TestCase
         $response->assertRedirect('/login');
         $this->assertGuest();
     }
+
+    /**
+     * Halaman login menampilkan petunjuk akun yang valid sesuai seeder.
+     */
+    public function test_halaman_login_menampilkan_akun_seeder_yang_valid(): void
+    {
+        $this->get('/login')
+            ->assertOk()
+            ->assertSee('guru@jemputaman.test')
+            ->assertDontSee('penerima1@jemputaman.test');
+    }
+
+    /**
+     * Percobaan login berulang dibatasi rate limiter untuk mencegah brute-force.
+     */
+    public function test_percobaan_login_berulang_dibatasi_rate_limiter(): void
+    {
+        for ($i = 0; $i < 10; $i++) {
+            $this->post('/login', [
+                'email' => 'bruteforce@jemputaman.test',
+                'password' => 'salah',
+            ])->assertRedirect();
+        }
+
+        $this->post('/login', [
+            'email' => 'bruteforce@jemputaman.test',
+            'password' => 'salah',
+        ])->assertStatus(429);
+    }
 }

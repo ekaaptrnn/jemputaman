@@ -20,23 +20,27 @@ class DashboardController extends Controller
         $user = $request->user();
         $today = Carbon::today();
 
-        $stats = [
-            'total_anak' => Anak::count(),
-            'total_pengemudi' => Pengemudi::count(),
-            'total_jadwal' => Jadwal::where('aktif', true)->count(),
-            'penjemputan_hari_ini' => Penjemputan::whereDate('tanggal', $today)->count(),
-        ];
+        $stats = [];
 
-        // Fase 3 — rekap status perjalanan hari ini (dipakai dashboard admin & guru)
-        $rekapStatus = Penjemputan::whereDate('tanggal', $today)
-            ->selectRaw('status, count(*) as total')
-            ->groupBy('status')
-            ->pluck('total', 'status');
+        if ($user->isAdmin() || $user->isGuru()) {
+            $stats = [
+                'total_anak' => $user->isAdmin() ? Anak::count() : 0,
+                'total_pengemudi' => $user->isAdmin() ? Pengemudi::count() : 0,
+                'total_jadwal' => $user->isAdmin() ? Jadwal::where('aktif', true)->count() : 0,
+                'penjemputan_hari_ini' => Penjemputan::whereDate('tanggal', $today)->count(),
+            ];
 
-        $stats['dalam_perjalanan'] = (int) ($rekapStatus[Penjemputan::STATUS_DALAM_PERJALANAN] ?? 0);
-        $stats['menunggu_konfirmasi'] = (int) ($rekapStatus[Penjemputan::STATUS_TIBA] ?? 0);
-        $stats['selesai'] = (int) ($rekapStatus[Penjemputan::STATUS_SELESAI] ?? 0);
-        $stats['bermasalah'] = (int) ($rekapStatus[Penjemputan::STATUS_BERMASALAH] ?? 0);
+            // Fase 3 — rekap status perjalanan hari ini (dipakai dashboard admin & guru)
+            $rekapStatus = Penjemputan::whereDate('tanggal', $today)
+                ->selectRaw('status, count(*) as total')
+                ->groupBy('status')
+                ->pluck('total', 'status');
+
+            $stats['dalam_perjalanan'] = (int) ($rekapStatus[Penjemputan::STATUS_DALAM_PERJALANAN] ?? 0);
+            $stats['menunggu_konfirmasi'] = (int) ($rekapStatus[Penjemputan::STATUS_TIBA] ?? 0);
+            $stats['selesai'] = (int) ($rekapStatus[Penjemputan::STATUS_SELESAI] ?? 0);
+            $stats['bermasalah'] = (int) ($rekapStatus[Penjemputan::STATUS_BERMASALAH] ?? 0);
+        }
 
         // Ambil data penjemputan yang relevan dengan hak akses peran (Scope visibleTo)
         $penjemputanHariIni = Penjemputan::visibleTo($user)
@@ -59,7 +63,7 @@ class DashboardController extends Controller
                     Penjemputan::STATUS_SELESAI,
                     Penjemputan::STATUS_BERMASALAH,
                 ], true))
-                ->sortBy(fn (Penjemputan $p) => $p->jadwal->jam_jemput)
+                ->sortBy(fn (Penjemputan $p) => $p->jadwal?->jam_jemput ?? '')
                 ->first()
             : null;
 

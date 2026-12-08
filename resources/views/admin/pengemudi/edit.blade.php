@@ -60,7 +60,8 @@
 
             <!-- Status Aktif -->
             <div class="flex items-center space-x-2 pt-2">
-                <input type="checkbox" name="aktif" id="aktif" value="1" {{ old('aktif', $pengemudi->aktif) ? 'checked' : '' }}
+                <input type="hidden" name="aktif" value="0">
+                <input type="checkbox" name="aktif" id="aktif" value="1" {{ (bool) old('aktif', $pengemudi->aktif) ? 'checked' : '' }}
                     class="w-4 h-4 text-brand-600 rounded focus:ring-brand-500">
                 <label for="aktif" class="text-sm font-semibold text-slate-700">Status armada aktif dan siap ditugaskan</label>
             </div>

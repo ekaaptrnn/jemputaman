@@ -61,19 +61,19 @@
             </div>
         </div>
 
-        <!-- Fase 1 Master Data Quick Action Bar -->
+        <!-- Master Data Quick Action Bar -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm mb-6">
             <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3">
-                Aksi Cepat Master Data (Fase 1 Selesai)
+                Aksi Cepat Master Data &amp; Operasional
             </h2>
             <div class="flex flex-wrap gap-3">
                 <a href="{{ route('admin.anak.create') }}" class="inline-flex items-center space-x-2 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-sm font-semibold transition shadow-sm">
                     <i class="fa-solid fa-user-plus text-xs"></i>
-                    <span>Tambah Siswa & Generate QR</span>
+                    <span>Tambah Siswa &amp; Generate QR</span>
                 </a>
                 <a href="{{ route('admin.pengemudi.create') }}" class="inline-flex items-center space-x-2 px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-sm font-semibold transition shadow-sm">
                     <i class="fa-solid fa-id-card text-xs"></i>
-                    <span>Tambah Driver & Armada</span>
+                    <span>Tambah Driver &amp; Armada</span>
                 </a>
                 <a href="{{ route('admin.jadwal.create') }}" class="inline-flex items-center space-x-2 px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-sm font-semibold transition shadow-sm">
                     <i class="fa-solid fa-calendar-plus text-xs"></i>
@@ -83,6 +83,13 @@
                     <i class="fa-solid fa-qrcode text-xs"></i>
                     <span>Cetak Kartu Siswa Ber-QR</span>
                 </a>
+                <form action="{{ route('admin.penjemputan.generate') }}" method="POST" class="inline">
+                    @csrf
+                    <button type="submit" class="inline-flex items-center space-x-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-semibold transition shadow-sm">
+                        <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+                        <span>Generate Jemputan Hari Ini</span>
+                    </button>
+                </form>
             </div>
         </div>
     @endif

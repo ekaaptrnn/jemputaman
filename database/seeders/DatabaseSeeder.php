@@ -14,6 +14,7 @@ use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 
 class DatabaseSeeder extends Seeder
 {
@@ -385,5 +386,48 @@ class DatabaseSeeder extends Seeder
                 'dibaca_at' => null,
             ]);
         }
+
+        // 7. File foto placeholder di storage privat agar route penjemputan.foto tidak mengembalikan 404 saat demo
+        foreach ([
+            $p1->foto_serah_sekolah,
+            $p1->foto_tiba,
+            $p2->foto_serah_sekolah,
+            $p3->foto_serah_sekolah,
+            $p3->foto_tiba,
+            $p6->foto_serah_sekolah,
+            $p6->foto_tiba,
+            $p7->foto_serah_sekolah,
+        ] as $pathFoto) {
+            if ($pathFoto) {
+                $this->buatFotoPlaceholder($pathFoto);
+            }
+        }
+    }
+
+    private function buatFotoPlaceholder(string $path): void
+    {
+        if (Storage::disk('local')->exists($path)) {
+            return;
+        }
+
+        if (function_exists('imagecreatetruecolor') && function_exists('imagejpeg')) {
+            $img = imagecreatetruecolor(320, 180);
+            $bg = imagecolorallocate($img, 241, 245, 249);
+            $fg = imagecolorallocate($img, 30, 58, 138);
+            imagefill($img, 0, 0, $bg);
+            imagestring($img, 4, 24, 78, 'JemputAman Bukti Demo', $fg);
+
+            ob_start();
+            imagejpeg($img, null, 80);
+            $bytes = (string) ob_get_clean();
+            imagedestroy($img);
+        } else {
+            // Minimal valid 1x1 JPEG fallback jika GD tidak aktif
+            $bytes = (string) base64_decode(
+                '/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA='
+            );
+        }
+
+        Storage::disk('local')->put($path, $bytes);
     }
 }

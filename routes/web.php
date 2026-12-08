@@ -20,7 +20,7 @@ Route::get('/', function () {
 // Autentikasi
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
@@ -48,6 +48,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     // CRUD Jadwal Rutin Penjemputan
     Route::resource('jadwal', JadwalController::class)->except(['show']);
+    Route::post('/penjemputan/generate', [JadwalController::class, 'generateHarian'])->name('penjemputan.generate');
 
     // Pengaturan Profil Sekolah
     Route::get('/sekolah', [SekolahController::class, 'edit'])->name('sekolah.edit');

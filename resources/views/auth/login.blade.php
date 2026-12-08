@@ -52,9 +52,9 @@
             <p class="font-semibold mb-1">Akun Percobaan (Password: password):</p>
             <ul class="list-disc list-inside space-y-0.5">
                 <li>Admin: <code>admin@jemputaman.test</code></li>
+                <li>Guru Piket: <code>guru@jemputaman.test</code></li>
                 <li>Orang Tua: <code>ortu1@jemputaman.test</code></li>
                 <li>Pengemudi: <code>driver1@jemputaman.test</code></li>
-                <li>Penerima: <code>penerima1@jemputaman.test</code></li>
             </ul>
         </div>
     </div>

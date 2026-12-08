@@ -110,7 +110,7 @@
                     @auth
                         @if(auth()->user()->isAdmin())
                             <div class="pt-4 px-3 py-1 text-xs font-bold text-slate-400 uppercase tracking-wider">
-                                Master Data (Fase 1)
+                                Master Data
                             </div>
 
                             <a href="{{ route('admin.anak.index') }}" 

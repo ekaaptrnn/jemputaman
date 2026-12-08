@@ -60,12 +60,11 @@
                 </span>
             </div>
 
-            <!-- QR Code Section -->
+            <!-- QR Code Section (Generated Locally via BaconQrCode SVG) -->
             <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 inline-block shadow-sm">
-                <!-- QR Code via Google Charts or QRServer open API with fast CDN -->
-                <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data={{ urlencode($anak->kode_qr) }}&format=svg" 
-                    alt="Kode QR Siswa {{ $anak->kode_qr }}" 
-                    class="w-40 h-40 mx-auto rounded-lg">
+                <img src="data:image/svg+xml;base64,{{ base64_encode($qrSvg) }}"
+                    alt="Kode QR Siswa {{ $anak->kode_qr }}"
+                    class="w-40 h-40 mx-auto rounded-lg bg-white p-1">
                 <div class="mt-2 font-mono text-xs font-bold text-slate-700 tracking-wider">
                     {{ $anak->kode_qr }}
                 </div>
