@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#102E50">
+    <meta name="theme-color" content="#14296B">
     <title>Login - JemputAman</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
         .step { animation: rise .7s var(--ease) both; }
         .step:nth-child(1) { animation-delay: .35s; } .step:nth-child(2) { animation-delay: .5s; } .step:nth-child(3) { animation-delay: .65s; }
         .field { transition: border-color .2s, box-shadow .2s, background .2s; }
-        .field:focus { outline: none; background: #fff; border-color: #4075AD; box-shadow: 0 0 0 4px rgba(64,117,173, .16); }
+        .field:focus { outline: none; background: #fff; border-color: #2563EB; box-shadow: 0 0 0 4px rgba(37,99,235, .16); }
         .float-slow { animation: floaty 6s ease-in-out infinite; }
         @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
     </style>
@@ -39,9 +39,9 @@
 
             <svg viewBox="0 0 520 120" class="w-full max-w-lg mt-8 float-slow" fill="none" aria-hidden="true">
                 <path id="rute-login" d="M8 90 C80 10, 150 120, 230 60 S380 10, 512 70" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round" class="road-dash"/>
-                <circle cx="8" cy="90" r="9" fill="#FDFCF4"/><circle cx="8" cy="90" r="4" fill="#4075AD"/>
-                <path d="M512 70 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0" fill="#D3955E"/>
-                <g><circle r="11" fill="#D3955E"/><circle r="5" fill="#102E50"/>
+                <circle cx="8" cy="90" r="9" fill="#FFFFFF"/><circle cx="8" cy="90" r="4" fill="#2563EB"/>
+                <path d="M512 70 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0" fill="#FBBF24"/>
+                <g><circle r="11" fill="#FBBF24"/><circle r="5" fill="#0B1945"/>
                     <animateMotion dur="7s" repeatCount="indefinite"><mpath href="#rute-login"/></animateMotion></g>
             </svg>
         </div>
@@ -98,7 +98,7 @@
 
                 <button type="submit"
                     class="group w-full text-white font-bold py-3.5 px-4 rounded-2xl transition shadow-lg shadow-brand-700/30 hover:-translate-y-0.5 active:scale-[.98]"
-                    style="background-image: linear-gradient(135deg, #4F86BE, #1C4774)">
+                    style="background-image: linear-gradient(135deg, #3B82F6, #1D4ED8)">
                     Masuk <i class="fa-solid fa-arrow-right ml-1.5 text-xs transition group-hover:translate-x-1"></i>
                 </button>
             </form>

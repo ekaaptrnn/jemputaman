@@ -1,11 +1,11 @@
 <x-layout title="Lacak Armada — JemputAman">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
     <style>
-        @keyframes denyut { 0% { box-shadow: 0 0 0 0 rgba(211,149,94,.65); } 100% { box-shadow: 0 0 0 18px rgba(211,149,94,0); } }
-        #peta { height: 60vh; min-height: 340px; border-radius: 1.25rem; z-index: 0; border: 1px solid #DEDBC6; }
+        @keyframes denyut { 0% { box-shadow: 0 0 0 0 rgba(245,158,11,.65); } 100% { box-shadow: 0 0 0 18px rgba(245,158,11,0); } }
+        #peta { height: 60vh; min-height: 340px; border-radius: 1.25rem; z-index: 0; border: 1px solid #E2E8F0; }
         .marker-armada {
-            background: linear-gradient(140deg,#4F86BE,#1C4774); color: #fff; border: 3px solid #D3955E; animation: denyut 2s ease-out infinite; border-radius: 9999px;
-            box-shadow: 0 0 0 0 rgba(211,149,94,.6); display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(140deg,#3B82F6,#1D4ED8); color: #fff; border: 3px solid #FBBF24; animation: denyut 2s ease-out infinite; border-radius: 9999px;
+            box-shadow: 0 0 0 0 rgba(245,158,11,.6); display: flex; align-items: center; justify-content: center;
         }
     </style>
 
@@ -58,7 +58,7 @@
                 iconAnchor: [19, 19]
             });
 
-            const jalur = L.polyline([], { color: '#4075AD', weight: 5, opacity: 0.7, dashArray: '2 9', lineCap: 'round' }).addTo(peta);
+            const jalur = L.polyline([], { color: '#2563EB', weight: 5, opacity: 0.7, dashArray: '2 9', lineCap: 'round' }).addTo(peta);
             let marker = null;
             let pertama = true;
             let timer = null;

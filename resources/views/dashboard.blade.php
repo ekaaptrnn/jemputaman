@@ -13,8 +13,8 @@
             </div>
             <svg viewBox="0 0 220 90" class="w-48 sm:w-56 shrink-0 opacity-90" fill="none" aria-hidden="true">
                 <path id="rute-hero" d="M6 70 C40 6, 90 90, 120 44 S190 8, 214 30" stroke="rgba(255,255,255,.4)" stroke-width="2.5" stroke-linecap="round" class="road-dash"/>
-                <circle cx="6" cy="70" r="6" fill="#FDFCF4"/><circle cx="214" cy="30" r="6" fill="#D3955E"/>
-                <g><circle r="8" fill="#D3955E"/><circle r="3.5" fill="#102E50"/>
+                <circle cx="6" cy="70" r="6" fill="#FFFFFF"/><circle cx="214" cy="30" r="6" fill="#FBBF24"/>
+                <g><circle r="8" fill="#FBBF24"/><circle r="3.5" fill="#0B1945"/>
                     <animateMotion dur="6s" repeatCount="indefinite"><mpath href="#rute-hero"/></animateMotion></g>
             </svg>
         </div>

@@ -29,7 +29,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#102E50">
+    <meta name="theme-color" content="#14296B">
     <title>{{ $title ?? 'JemputAman — Sistem Antar-Jemput Sekolah' }}</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,7 +70,7 @@
                 <a href="{{ route('notifikasi.index') }}" class="nav-link {{ request()->routeIs('notifikasi.*') ? 'is-active' : '' }}">
                     <i class="fa-regular fa-bell"></i><span>Notifikasi</span>
                     @if($jumlahNotifBaru > 0)
-                        <span class="ml-auto min-w-[1.4rem] h-[1.4rem] px-1.5 rounded-full bg-sun-500 text-pine-900 text-[11px] font-extrabold flex items-center justify-center">{{ $jumlahNotifBaru > 99 ? '99+' : $jumlahNotifBaru }}</span>
+                        <span class="ml-auto min-w-[1.4rem] h-[1.4rem] px-1.5 rounded-full bg-sun-400 text-pine-950 text-[11px] font-extrabold flex items-center justify-center">{{ $jumlahNotifBaru > 99 ? '99+' : $jumlahNotifBaru }}</span>
                     @endif
                 </a>
             @endauth
@@ -79,13 +79,13 @@
         {{-- Hiasan jalur armada --}}
         <svg class="px-4 -mb-1 opacity-80" viewBox="0 0 240 44" fill="none" aria-hidden="true">
             <path id="jalur-sidebar" d="M4 32 C44 4, 84 44, 124 22 S200 4, 236 24" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-linecap="round" class="road-dash"/>
-            <circle r="5" fill="#D3955E"><animateMotion dur="8s" repeatCount="indefinite"><mpath href="#jalur-sidebar"/></animateMotion></circle>
+            <circle r="5" fill="#FBBF24"><animateMotion dur="8s" repeatCount="indefinite"><mpath href="#jalur-sidebar"/></animateMotion></circle>
         </svg>
 
         @auth
             <div class="m-3 mt-1 p-3 rounded-2xl bg-white/[.06] border border-white/10">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-sun-400 to-sun-600 text-pine-900 font-extrabold flex items-center justify-center">{{ $inisial }}</div>
+                    <div class="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-sun-300 to-sun-500 text-pine-950 font-extrabold flex items-center justify-center">{{ $inisial }}</div>
                     <div class="min-w-0">
                         <div class="text-sm font-bold text-white truncate">{{ $user->name }}</div>
                         <div class="text-[10.5px] font-bold uppercase tracking-wider text-sun-400">{{ $namaPeran }}</div>

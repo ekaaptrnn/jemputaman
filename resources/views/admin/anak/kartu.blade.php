@@ -13,16 +13,17 @@
     <link rel="stylesheet" href="{{ asset('css/jemputaman.css') }}">
     <style>
         .id-card { animation: rise .7s var(--ease) both; transition: transform .4s var(--ease), box-shadow .4s; }
-        .id-card:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 0 40px 60px -30px rgba(10,31,56, .6); }
+        .id-card:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 0 40px 60px -30px rgba(11,25,69, .5); }
         .id-head {
             background:
-                radial-gradient(240px 140px at 100% 0%, rgba(211,149,94, .45), transparent 70%),
-                linear-gradient(130deg, #1C4774, #102E50);
+                radial-gradient(240px 140px at 100% 0%, rgba(251,191,36, .42), transparent 70%),
+                linear-gradient(130deg, #1E40AF, #14296B);
         }
-        .id-stripe { height: 8px; background: repeating-linear-gradient(135deg, #D3955E 0 14px, #102E50 14px 28px); }
+        .id-stripe { height: 8px; background: repeating-linear-gradient(135deg, #FBBF24 0 14px, #14296B 14px 28px); }
         @media print {
+            .no-print { display: none !important; }
             body { background: #fff !important; padding: 0 !important; }
-            .id-card { box-shadow: none !important; border: 1px solid #C4C0A8 !important; page-break-inside: avoid; transform: none !important; animation: none !important; }
+            .id-card { box-shadow: none !important; border: 1px solid #CBD5E1 !important; page-break-inside: avoid; transform: none !important; animation: none !important; }
             .id-head, .id-stripe { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         }
     </style>
@@ -33,7 +34,7 @@
         <a href="{{ route('admin.anak.index') }}" class="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 transition font-semibold">
             <i class="fa-solid fa-arrow-left text-xs"></i><span>Kembali</span>
         </a>
-        <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 text-white rounded-xl text-sm font-bold shadow-lg shadow-brand-700/25 transition hover:-translate-y-0.5 active:scale-95" style="background-image: linear-gradient(135deg, #4F86BE, #1C4774)">
+        <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 text-white rounded-xl text-sm font-bold shadow-lg shadow-brand-700/25 transition hover:-translate-y-0.5 active:scale-95" style="background-image: linear-gradient(135deg, #3B82F6, #1D4ED8)">
             <i class="fa-solid fa-print"></i><span>Cetak Kartu</span>
         </button>
     </div>
@@ -44,7 +45,7 @@
         </div>
 
         <div class="id-head p-6 text-white text-center">
-            <div class="w-11 h-11 mx-auto mb-2 rounded-2xl bg-gradient-to-br from-sun-400 to-sun-500 text-pine-900 flex items-center justify-center text-lg">
+            <div class="w-11 h-11 mx-auto mb-2 rounded-2xl bg-gradient-to-br from-sun-300 to-sun-500 text-pine-950 flex items-center justify-center text-lg">
                 <i class="fa-solid fa-van-shuttle"></i>
             </div>
             <h2 class="text-[11px] font-bold tracking-[.2em] uppercase text-sun-300">Kartu Resmi Antar-Jemput</h2>
