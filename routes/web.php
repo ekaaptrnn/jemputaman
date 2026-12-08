@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AnakController;
+use App\Http\Controllers\AnakImportController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\JadwalController;
@@ -38,6 +39,10 @@ Route::middleware(['auth', 'role:guru,admin'])->prefix('admin')->name('admin.')-
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     // CRUD Siswa (Create, Store, Edit, Update, Destroy)
     Route::get('/anak/create', [AnakController::class, 'create'])->name('anak.create');
+    // Import siswa dari CSV
+    Route::get('/anak/import', [AnakImportController::class, 'form'])->name('anak.import');
+    Route::get('/anak/import/template', [AnakImportController::class, 'template'])->name('anak.import.template');
+    Route::post('/anak/import', [AnakImportController::class, 'store'])->name('anak.import.store');
     Route::post('/anak', [AnakController::class, 'store'])->name('anak.store');
     Route::get('/anak/{anak}/edit', [AnakController::class, 'edit'])->name('anak.edit');
     Route::put('/anak/{anak}', [AnakController::class, 'update'])->name('anak.update');
