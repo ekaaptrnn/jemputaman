@@ -153,10 +153,16 @@ Jalankan perintah berikut di terminal:
 php artisan test
 ```
 
-Rangkaian uji menguji 16 skenario pengujian (77 assertions) yang lulus 100%:
-- **`AuthTest`:** Login 4 variasi peran, kegagalan kredensial salah, proteksi tamu, dan proses logout.
-- **`RoleMiddlewareTest`:** Proteksi hak akses rute per peran (status 200, 403 Forbidden, dan redirect login).
-- **`ScopeVisibleToTest`:** Validasi pembatasan query data anak, penjemputan, keunikan Kode QR siswa, serta integritas log GPS dan konfirmasi orang tua.
+Rangkaian uji menguji **97 skenario pengujian (431 assertions)** yang lulus 100% di seluruh modul:
+- **`AuthTest` (6 test):** Login 4 variasi peran, kegagalan kredensial salah, proteksi tamu, logout, info akun login valid, dan pembatasan percobaan login (*rate limiter*).
+- **`RoleMiddlewareTest` (5 test):** Proteksi hak akses rute per peran (status 200, 403 Forbidden, dan redirect login).
+- **`ScopeVisibleToTest` (7 test):** Validasi pembatasan query data anak, penjemputan, keunikan Kode QR siswa, serta integritas log GPS dan konfirmasi orang tua.
+- **`MasterDataTest` (10 test):** CRUD siswa/pengemudi/jadwal, cetak kartu QR lokal (SVG), penonaktifan status armada/jadwal, proteksi hapus data berelasi, dan validasi input.
+- **`AnakImportCsvTest` (11 test):** Import siswa massal dari file `.csv`, unduh template, pemisah koma/titik koma + BOM, pembuatan akun orang tua otomatis, dan validasi atomik per baris.
+- **`GeneratorPenjemputanTest` (5 test):** Pembuatan transaksi penjemputan harian otomatis (*idempotent*), command `jemputan:generate`, pencocokan pola hari Indonesia, dan foto placeholder seeder.
+- **`PenjemputanOperasionalTest` (14 test):** Alur status driver, validasi QR (`hash_equals`), unggah/proteksi foto bukti privat, dan penolakan transisi melompat atau bukan hari ini.
+- **`LokasiDriverTest` (21 test):** Pengiriman koordinat GPS, validasi rentang koordinat, *rate limiting* lokasi, endpoint JSON lokasi terkini + jejak, halaman peta Leaflet, dan dashboard per peran.
+- **`KonfirmasiNotifikasiTest` (18 test):** Konfirmasi penerimaan oleh orang tua, pelaporan kendala wajib catatan, otorisasi kepemilikan anak, serta pencatatan dan status baca notifikasi.
 
 ---
 
