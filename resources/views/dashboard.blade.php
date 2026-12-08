@@ -1,62 +1,65 @@
 <x-layout title="Dashboard — JemputAman">
     <!-- Welcome Banner -->
-    <div class="bg-gradient-to-r from-brand-600 to-brand-800 rounded-2xl p-6 text-white shadow-md mb-6">
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <div>
-                <h1 class="text-2xl font-bold tracking-tight">
+    <div class="hero">
+        <div class="flex flex-col sm:flex-row justify-between items-start gap-4">
+            <div class="max-w-xl">
+                <span class="pill"><i class="fa-solid fa-shield-halved"></i> Peran: {{ str_replace('_', ' ', auth()->user()->role) }}</span>
+                <h1 class="text-3xl sm:text-4xl font-bold leading-tight mt-4">
                     Selamat Datang, {{ auth()->user()->name }}!
                 </h1>
-                <p class="text-brand-100 text-sm mt-1">
+                <p class="text-white/70 text-sm mt-2 leading-relaxed">
                     Sistem Serah Terima Anak Antar-Jemput Resmi SD JemputAman Surakarta.
                 </p>
             </div>
-            <div class="inline-flex items-center px-3 py-1.5 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold text-white uppercase tracking-wider">
-                <i class="fa-solid fa-shield-halved mr-1.5"></i>
-                Peran: {{ str_replace('_', ' ', auth()->user()->role) }}
-            </div>
+            <svg viewBox="0 0 220 90" class="w-48 sm:w-56 shrink-0 opacity-90" fill="none" aria-hidden="true">
+                <path id="rute-hero" d="M6 70 C40 6, 90 90, 120 44 S190 8, 214 30" stroke="rgba(255,255,255,.4)" stroke-width="2.5" stroke-linecap="round" class="road-dash"/>
+                <circle cx="6" cy="70" r="6" fill="#FDFCF4"/><circle cx="214" cy="30" r="6" fill="#D3955E"/>
+                <g><circle r="8" fill="#D3955E"/><circle r="3.5" fill="#102E50"/>
+                    <animateMotion dur="6s" repeatCount="indefinite"><mpath href="#rute-hero"/></animateMotion></g>
+            </svg>
         </div>
     </div>
 
     @if(auth()->user()->isAdmin())
         <!-- Admin Statistics Cards -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
+            <div class="stat-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
                 <div class="w-12 h-12 rounded-xl bg-blue-50 text-brand-600 flex items-center justify-center text-xl">
                     <i class="fa-solid fa-children"></i>
                 </div>
                 <div>
                     <span class="text-xs font-medium text-slate-500 block">Total Siswa</span>
-                    <span class="text-2xl font-bold text-slate-900">{{ $stats['total_anak'] }}</span>
+                    <span class="text-2xl font-bold text-slate-900" data-countup>{{ $stats['total_anak'] }}</span>
                 </div>
             </div>
 
-            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
+            <div class="stat-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
                 <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
                     <i class="fa-solid fa-van-shuttle"></i>
                 </div>
                 <div>
                     <span class="text-xs font-medium text-slate-500 block">Armada Driver</span>
-                    <span class="text-2xl font-bold text-slate-900">{{ $stats['total_pengemudi'] }}</span>
+                    <span class="text-2xl font-bold text-slate-900" data-countup>{{ $stats['total_pengemudi'] }}</span>
                 </div>
             </div>
 
-            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
+            <div class="stat-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
                 <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl">
                     <i class="fa-solid fa-calendar-check"></i>
                 </div>
                 <div>
                     <span class="text-xs font-medium text-slate-500 block">Jadwal Aktif</span>
-                    <span class="text-2xl font-bold text-slate-900">{{ $stats['total_jadwal'] }}</span>
+                    <span class="text-2xl font-bold text-slate-900" data-countup>{{ $stats['total_jadwal'] }}</span>
                 </div>
             </div>
 
-            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
+            <div class="stat-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
                 <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
                     <i class="fa-solid fa-route"></i>
                 </div>
                 <div>
                     <span class="text-xs font-medium text-slate-500 block">Jemputan Hari Ini</span>
-                    <span class="text-2xl font-bold text-slate-900">{{ $stats['penjemputan_hari_ini'] }}</span>
+                    <span class="text-2xl font-bold text-slate-900" data-countup>{{ $stats['penjemputan_hari_ini'] }}</span>
                 </div>
             </div>
         </div>
@@ -90,21 +93,21 @@
     @if(auth()->user()->isAdmin())
         <!-- Fase 3: Rekap perjalanan hari ini (admin) -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-            <div class="bg-white p-4 rounded-2xl border border-blue-200 shadow-sm">
+            <div class="stat-card bg-white p-4 rounded-2xl border border-blue-200 shadow-sm">
                 <span class="text-xs font-medium text-slate-500 block">Sedang Dalam Perjalanan</span>
-                <span class="text-2xl font-bold text-blue-700">{{ $stats['dalam_perjalanan'] }}</span>
+                <span class="text-2xl font-bold text-blue-700" data-countup>{{ $stats['dalam_perjalanan'] }}</span>
             </div>
-            <div class="bg-white p-4 rounded-2xl border border-amber-200 shadow-sm">
+            <div class="stat-card bg-white p-4 rounded-2xl border border-amber-200 shadow-sm">
                 <span class="text-xs font-medium text-slate-500 block">Menunggu Konfirmasi Ortu</span>
-                <span class="text-2xl font-bold text-amber-700">{{ $stats['menunggu_konfirmasi'] }}</span>
+                <span class="text-2xl font-bold text-amber-700" data-countup>{{ $stats['menunggu_konfirmasi'] }}</span>
             </div>
-            <div class="bg-white p-4 rounded-2xl border border-emerald-200 shadow-sm">
+            <div class="stat-card bg-white p-4 rounded-2xl border border-emerald-200 shadow-sm">
                 <span class="text-xs font-medium text-slate-500 block">Selesai Hari Ini</span>
-                <span class="text-2xl font-bold text-emerald-700">{{ $stats['selesai'] }}</span>
+                <span class="text-2xl font-bold text-emerald-700" data-countup>{{ $stats['selesai'] }}</span>
             </div>
-            <div class="bg-white p-4 rounded-2xl border border-rose-200 shadow-sm">
+            <div class="stat-card bg-white p-4 rounded-2xl border border-rose-200 shadow-sm">
                 <span class="text-xs font-medium text-slate-500 block">Bermasalah</span>
-                <span class="text-2xl font-bold text-rose-700">{{ $stats['bermasalah'] }}</span>
+                <span class="text-2xl font-bold text-rose-700" data-countup>{{ $stats['bermasalah'] }}</span>
             </div>
         </div>
     @endif
@@ -116,10 +119,10 @@
                 <i class="fa-solid fa-door-open mr-1 text-emerald-600"></i> Pemantauan Gerbang Piket
             </h2>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-                <div class="rounded-xl bg-slate-50 p-3"><div class="text-2xl font-bold text-slate-900">{{ $stats['penjemputan_hari_ini'] }}</div><div class="text-xs text-slate-500">Total jemputan</div></div>
-                <div class="rounded-xl bg-blue-50 p-3"><div class="text-2xl font-bold text-blue-700">{{ $stats['dalam_perjalanan'] }}</div><div class="text-xs text-slate-500">Di jalan</div></div>
-                <div class="rounded-xl bg-amber-50 p-3"><div class="text-2xl font-bold text-amber-700">{{ $stats['menunggu_konfirmasi'] }}</div><div class="text-xs text-slate-500">Tunggu konfirmasi</div></div>
-                <div class="rounded-xl bg-emerald-50 p-3"><div class="text-2xl font-bold text-emerald-700">{{ $stats['selesai'] }}</div><div class="text-xs text-slate-500">Selesai</div></div>
+                <div class="rounded-xl bg-slate-50 p-3"><div class="text-2xl font-bold text-slate-900" data-countup>{{ $stats['penjemputan_hari_ini'] }}</div><div class="text-xs text-slate-500">Total jemputan</div></div>
+                <div class="rounded-xl bg-blue-50 p-3"><div class="text-2xl font-bold text-blue-700" data-countup>{{ $stats['dalam_perjalanan'] }}</div><div class="text-xs text-slate-500">Di jalan</div></div>
+                <div class="rounded-xl bg-amber-50 p-3"><div class="text-2xl font-bold text-amber-700" data-countup>{{ $stats['menunggu_konfirmasi'] }}</div><div class="text-xs text-slate-500">Tunggu konfirmasi</div></div>
+                <div class="rounded-xl bg-emerald-50 p-3"><div class="text-2xl font-bold text-emerald-700" data-countup>{{ $stats['selesai'] }}</div><div class="text-xs text-slate-500">Selesai</div></div>
             </div>
             <p class="text-xs text-slate-400 mt-3">Klik <strong>Lacak</strong> pada perjalanan berstatus "Dalam Perjalanan" untuk melihat posisi armada di peta.</p>
         </div>
